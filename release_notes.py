@@ -5,7 +5,8 @@ import json
 import os
 import sys
 from http.client import HTTPException
-from urllib.error import HTTPError
+from ssl import SSLCertVerificationError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
@@ -66,6 +67,10 @@ def main():
         notes = draft_notes(subjects, args.model, api_key)
     except HTTPError as error:
         parser.exit(1, f"Grok API returned HTTP {error.code}.\n")
+    except URLError as error:
+        if isinstance(error.reason, SSLCertVerificationError):
+            parser.exit(1, "Python could not verify the Grok API certificate. See the README.\n")
+        parser.exit(1, "Could not connect to the Grok API.\n")
     except (OSError, HTTPException, KeyError, TypeError, ValueError):
         parser.exit(1, "Could not read a response from the Grok API.\n")
     if not notes:

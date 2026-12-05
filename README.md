@@ -12,4 +12,6 @@ git -C /path/to/project log -10 --format=%s | python3 release_notes.py
 
 Grok receives the commit subjects you pipe in. The draft prints to standard output for review. Use `--model` to choose a different Grok model.
 
+If Python reports a certificate error on macOS, replace the right side of the pipe with `SSL_CERT_FILE=/etc/ssl/cert.pem python3 release_notes.py`.
+
 [MIT License](LICENSE)
